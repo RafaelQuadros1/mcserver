@@ -1,0 +1,48 @@
+name: Problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: As issues são públicas. Antes de enviar, tire dos textos e das imagens senhas, endereços de IP e o endereço do seu servidor.
+  - type: textarea
+    id: happened
+    attributes:
+      label: O que aconteceu?
+      description: Conte também o que você esperava. Se apareceu um erro, copie o texto dele.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: O que você fez até acontecer?
+      placeholder: |
+        1. Abri o servidor
+        2. Cliquei em ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão do MCServer
+      description: Aparece no canto de baixo da barra lateral do app.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo do servidor
+      options: [Não tem a ver com um servidor, Vanilla, Paper, Fabric, NeoForge, Forge]
+    validations:
+      required: true
+  - type: input
+    id: minecraft
+    attributes:
+      label: Versão do Minecraft
+  - type: textarea
+    id: log
+    attributes:
+      label: Console do servidor
+      description: Se ajudar, cole as últimas linhas do console.
+      render: text

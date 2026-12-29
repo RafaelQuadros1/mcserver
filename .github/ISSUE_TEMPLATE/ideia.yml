@@ -1,0 +1,15 @@
+name: Ideia
+description: Algo que o app poderia fazer
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: O que você quer conseguir fazer?
+      description: Conte a situação, não só o botão. Ajuda a achar o melhor jeito.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Como você imagina isso no app?

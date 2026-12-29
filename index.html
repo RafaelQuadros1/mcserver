@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCServer: servidor de Minecraft no seu PC</title>
+<meta name="description" content="App para Windows que cria, liga e cuida de servidores de Minecraft no seu computador.">
+<meta property="og:title" content="MCServer">
+<meta property="og:description" content="Crie, ligue e cuide de servidores de Minecraft no seu computador.">
+<meta property="og:image" content="https://rafaelquadros1.github.io/mcserver/assets/icon.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sky="off">
+<header>
+  <svg class="map" aria-hidden="true"></svg>
+  <div class="bar">
+    <a class="brand" href="#top" id="top"><img src="assets/icon.svg" alt="" width="32" height="32">MCServer</a>
+    <a href="https://github.com/RafaelQuadros1/mcserver">GitHub</a>
+  </div>
+  <div class="server">
+    <p><strong>Seu servidor</strong><span role="status">Desligado</span></p>
+    <button type="button" class="power">Ligar</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Seu servidor de Minecraft, no seu PC</h1>
+    <p>O MCServer cria o servidor, instala o Java certo e liga tudo com um botão. Você não mexe em prompt de comando nem edita arquivo para começar.</p>
+    <p class="get">
+      <a class="download" href="https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe">Baixar para Windows</a>
+      <span>Windows de 64 bits, testado no Windows 11. Não pede administrador.</span>
+    </p>
+  </section>
+
+  <figure>
+    <img src="assets/painel.png" width="1600" height="1000" alt="Painel de um servidor ligado, com uso de memória e processador, endereços para entrar e o console.">
+    <figcaption>O painel mostra quanto o servidor está usando, os endereços para entrar e o console.</figcaption>
+  </figure>
+
+  <section class="features">
+    <h2>O que dá para fazer</h2>
+    <dl>
+      <div><dt>Escolher o tipo de servidor</dt><dd>Vanilla, Paper para plugins, ou Fabric, NeoForge e Forge para mods.</dd></div>
+      <div><dt>Jogar com quem está no Bedrock</dt><dd>Quem usa a edição Bedrock, como no celular, entra no mesmo mundo. Só em servidores Paper, a partir do Minecraft 1.20.5.</dd></div>
+      <div><dt>Cuidar dos jogadores</dt><dd>Lista de quem pode entrar, administradores, e a vida, o inventário e o lugar de cada um.</dd></div>
+      <div><dt>Mexer nos arquivos</dt><dd>Envie plugins, mods e datapacks e edite as configurações dentro do app.</dd></div>
+      <div><dt>Voltar no tempo</dt><dd>Faça backup do mundo quando quiser, ou deixe o app fazer sozinho, e restaure com um clique.</dd></div>
+      <div><dt>Fechar a janela</dt><dd>O servidor continua ligado, com o app ao lado do relógio. Ao sair, os mundos são salvos antes.</dd></div>
+    </dl>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Amigos de fora da sua rede</h2>
+      <p>O app usa o <a href="https://playit.gg">playit.gg</a> para abrir o servidor para a internet sem mexer no roteador. É um serviço de outra empresa e precisa de uma conta lá. O app mostra o passo a passo.</p>
+      <p>Quem está na mesma casa entra direto pelo endereço da sua rede, sem conta nenhuma.</p>
+    </div>
+    <img src="assets/internet.png" width="1200" height="750" loading="lazy" alt="Tela de configurações com a parte de jogar pela internet.">
+  </section>
+
+  <section class="before">
+    <h2>Antes de instalar</h2>
+    <h3>O Windows pode mostrar um aviso</h3>
+    <p>O instalador ainda não tem assinatura digital, então o SmartScreen pode dizer que o Windows protegeu o computador. Baixe só por esta página ou pelas <a href="https://github.com/RafaelQuadros1/mcserver/releases">versões no GitHub</a>.</p>
+    <h3>Atualizações</h3>
+    <p>O app avisa quando sai uma versão nova e só instala quando você clica. Se houver servidor ligado, ele salva o mundo antes.</p>
+    <h3>Para tirar do PC</h3>
+    <p>Desinstale em Configurações do Windows, em Aplicativos. Os mundos e backups ficam no computador, a não ser que você marque a opção de apagar.</p>
+  </section>
+
+  <section class="talk">
+    <h2>Achou um problema ou tem uma ideia?</h2>
+    <p>As mudanças do app saem do que é contado aqui. Precisa de uma conta no GitHub.</p>
+    <p class="get">
+      <a class="outline" href="https://github.com/RafaelQuadros1/mcserver/issues/new?template=problema.yml">Contar um problema</a>
+      <a class="outline" href="https://github.com/RafaelQuadros1/mcserver/issues/new?template=ideia.yml">Sugerir uma ideia</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>O MCServer não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft, nem associado a elas.</p>
+</footer>
+<script src="assets/map.js"></script>
+</body>
+</html>
