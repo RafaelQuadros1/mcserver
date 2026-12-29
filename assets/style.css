@@ -81,7 +81,6 @@ nav a:hover, .brand:hover { text-decoration: underline; }
 .intro > * { position: relative; }
 .intro > p:not(.get) { max-width: 34em; margin-top: 18px; color: var(--muted); font-size: clamp(18px, 1.5vw, 20px); }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
-.get span { max-width: 20em; color: var(--muted); font-size: 16px; }
 
 .switch { position: relative; z-index: 1; display: flex; align-items: center; gap: 28px; margin: 0 var(--side) 40px 0; padding: 18px 18px 18px 24px; border-radius: 4px; background: var(--ground); }
 .switch p { display: flex; flex-direction: column; min-width: 148px; }
@@ -91,7 +90,7 @@ nav a:hover, .brand:hover { text-decoration: underline; }
 .power, .download, .outline {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 0 26px; border: 0; border-radius: 4px;
-  font: inherit; font-weight: 650; text-decoration: none; cursor: pointer;
+  font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer;
 }
 .power { min-width: 130px; background: var(--green); color: var(--white); }
 .power:hover { background: #17584b; }
