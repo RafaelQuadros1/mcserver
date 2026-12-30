@@ -42,15 +42,15 @@
 
   const settings = { motd: "Um servidor de Minecraft", mode: "Sobrevivência", difficulty: "Normal", max: 20, original: true };
   const players = [
-    { name: "Bia", listed: true, operator: true, facts: { Vida: "20 de 20", Fome: "17 de 20", Nível: "31", Modo: "Sobrevivência", "Onde está": "Mundo normal", "Tempo de jogo": "42 h 10 min", Mortes: "6" } },
-    { name: "Caio", listed: true, operator: false, facts: { Vida: "14 de 20", Fome: "9 de 20", Nível: "12", Modo: "Sobrevivência", "Onde está": "Nether", "Tempo de jogo": "18 h 35 min", Mortes: "23" } },
+    { name: "Bia", operator: true, facts: { Vida: "20 de 20", Fome: "17 de 20", Nível: "31", Modo: "Sobrevivência", "Onde está": "Mundo normal", "Tempo de jogo": "42 h 10 min", Mortes: "6" } },
+    { name: "Caio", operator: false, facts: { Vida: "14 de 20", Fome: "9 de 20", Nível: "12", Modo: "Sobrevivência", "Onde está": "Nether", "Tempo de jogo": "18 h 35 min", Mortes: "23" } },
   ];
   let backups = [
     { date: daysAgo(1, 23, 8), text: "Ao desligar, 148,2 MB" },
     { date: daysAgo(3, 19, 40), text: "Manual, 141,7 MB" },
   ];
   const folders = {
-    "": [["logs", 0], ["plugins", 0], ["world", 0], ["ops.json", "1 KB"], ["server.jar", "50,1 MB"], ["server.properties", "2 KB"], ["whitelist.json", "1 KB"]],
+    "": [["logs", 0], ["plugins", 0], ["world", 0], ["ops.json", "1 KB"], ["server.jar", "50,1 MB"], ["server.properties", "2 KB"]],
     logs: [["latest.log", "14 KB"]],
     plugins: [["EssentialsX.jar", "3,1 MB"], ["LuckPerms.jar", "1,5 MB"]],
     world: [["datapacks", 0], ["level.dat", "3 KB"]],
@@ -193,29 +193,13 @@
 
   // Players
   let selected = "Bia";
-  let whitelist = true;
   const people = h("ul", { className: "people" });
   const sheet = h("div", { className: "sheet" });
-  const closed = check("Só entra quem está na lista", "", true, (checked) => ((whitelist = checked), show()));
-  const newName = h("input", { type: "text", maxLength: 16, placeholder: "Nome", required: true, pattern: "[A-Za-z0-9_]{3,16}", title: "De 3 a 16 letras, números ou _", autocomplete: "off", "aria-label": "Nome do jogador" });
-  const add = h("form", {
-    className: "command",
-    onsubmit: (event) => {
-      event.preventDefault();
-      const known = players.find((player) => player.name.toLowerCase() === newName.value.toLowerCase());
-      if (known) known.listed = true;
-      else players.push({ name: newName.value, listed: true, operator: false, facts: null });
-      selected = known?.name ?? newName.value;
-      newName.value = "";
-      show();
-    },
-  }, newName, h("button", { className: "line" }, "Adicionar"));
 
   function showPlayers() {
-    closed.note.textContent = whitelist ? "Os outros recebem um aviso e não entram." : "Qualquer pessoa com o endereço consegue entrar.";
     redraw(people, ...players.map((player) => {
       const here = online.includes(player.name);
-      const details = [here ? "Jogando agora" : "Fora do servidor", player.operator && "operador", !player.listed && !player.operator && "fora da lista"];
+      const details = [here ? "Jogando agora" : "Fora do servidor", player.operator && "operador"];
       const button = h("button", { type: "button", onclick: () => ((selected = player.name), show()) },
         h("strong", {}, player.name), h("span", { className: here ? "here" : "quiet" }, details.filter(Boolean).join(", ")));
       if (player.name === selected) button.setAttribute("aria-current", "true");
@@ -226,17 +210,8 @@
     redraw(sheet,
       h("div", { className: "head" },
         h("h4", {}, player.name),
-        h("label", { className: "check" }, keyed(operator, "operator"), "Operador"),
-        (player.listed || player.operator) && link("Remover da lista", () => {
-          player.listed = player.operator = false;
-          if (!player.facts) players.splice(players.indexOf(player), 1);
-          selected = players.includes(player) ? player.name : players[0].name;
-          show();
-          people.querySelector("[aria-current]").focus({ preventScroll: true });
-        }, { className: "link red" })),
-      player.facts
-        ? h("dl", {}, ...Object.entries(player.facts).map(([name, value]) => h("div", {}, h("dt", {}, name), h("dd", {}, value))))
-        : h("p", {}, "Ainda não entrou neste mundo. Vida, inventário e posição aparecem aqui depois da primeira visita."));
+        h("label", { className: "check" }, keyed(operator, "operator"), "Operador")),
+      h("dl", {}, ...Object.entries(player.facts).map(([name, value]) => h("div", {}, h("dt", {}, name), h("dd", {}, value)))));
   }
 
   // Files
@@ -254,7 +229,7 @@
       if (index === all.length - 1) button.setAttribute("aria-current", "page");
       return button;
     });
-    const places = { "server.properties": ["Abrir em Configurações", "settings"], "whitelist.json": ["Abrir em Jogadores", "players"], "ops.json": ["Abrir em Jogadores", "players"] };
+    const places = { "server.properties": ["Abrir em Configurações", "settings"], "ops.json": ["Abrir em Jogadores", "players"] };
     const rows = folders[folder].map(([name, size]) => {
       const off = disabled.has(name);
       const place = folder === "" && places[name];
@@ -368,7 +343,7 @@
           h("p", { className: "quiet" }, "Só funcionam para quem está na mesma rede que você."),
           link("Abrir para a internet", () => open("settings"), { className: "link flush" }))),
       h("section", {}, h("h4", {}, "Console"), log, form)] },
-    players: { name: "Jogadores", body: [h("div", { className: "players" }, h("div", {}, closed.element, people, add), sheet)] },
+    players: { name: "Jogadores", body: [h("div", { className: "players" }, people, sheet)] },
     files: { name: "Arquivos", body: [files] },
     settings: { name: "Configurações", body: [settingsForm, h("section", { className: "outside" }, h("h4", {}, "Jogar pela internet"),
       h("p", {}, "Seus amigos entram de qualquer lugar, sem abrir porta no roteador. Isso usa o playit.gg, um serviço de outra empresa: os jogadores passam por ele, e você precisa de uma conta lá com o e-mail confirmado."))] },
