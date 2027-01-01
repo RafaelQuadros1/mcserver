@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import android from "@/android.json";
 import app from "@/app.json";
 import { Coast } from "@/components/coast";
 import { Crossing } from "@/components/crossing";
@@ -8,7 +9,7 @@ import { FRIEND } from "@/lib/links";
 const steps = [
   ["O dono cria um convite", "No Painel do MCServer. É um código, para mandar por mensagem."],
   ["Você cola no MC Friend", "Sem conta e sem mexer no roteador."],
-  ["Entre pelo Minecraft", "O app mostra o endereço para usar em Conexão direta."],
+  ["Entre pelo Minecraft", "O app mostra o endereço para usar no jogo."],
 ];
 
 const size = (megabytes: number) => `${megabytes.toLocaleString("pt-BR")} MB`;
@@ -67,7 +68,7 @@ export function Friend() {
     <section className="sea section relative bg-(--t1) text-white" id="mc-friend">
       <Coast className="text-(--t1)" seed={17} grain={8} />
       <h2 className="mx-auto max-w-[14em] text-center" data-reveal="left">Quer jogar com seus amigos?</h2>
-      <Way title="Com um convite">Seu amigo instala o MC Friend e entra direto no seu computador. Só no Minecraft Java.</Way>
+      <Way title="Com um convite">Seu amigo instala o MC Friend e entra direto no seu servidor. Ele joga no Java pelo computador ou, em servidores Paper, no Bedrock pelo Android.</Way>
       <Crossing through="invite" />
       <div className="dock mx-auto grid max-w-[1160px] gap-x-16 gap-y-10 text-foreground lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" data-reveal="left">
         <div>
@@ -89,7 +90,7 @@ export function Friend() {
         <ul className="self-center">
           <System name="Windows 10/11" icon="windows" action={<Get url={FRIEND.windows} system="Windows" />}>Instalador, {size(app.friend.windows)}</System>
           <System name="Linux" icon="linux" action={<Get url={FRIEND.linux} system="Linux" />}>AppImage de 64 bits, {size(app.friend.linux)}. Antes de abrir, permita que o arquivo seja executado.</System>
-          <System name="Android" icon="android" action={<span className="block px-4 font-[650] text-muted-foreground">Em breve</span>} />
+          <System name="Android" icon="android" action={<Get url={FRIEND.android} system="Android" />}>APK de 64 bits, {size(android.megabytes)}, para o Minecraft Bedrock. Versão de teste.</System>
         </ul>
       </div>
       <Way title="Pelo túnel do playit.gg">Seu amigo não instala nada: entra por um endereço, no Java ou, em servidores Paper, no Bedrock. O MCServer configura, e você só precisa de uma conta gratuita no playit.gg.</Way>

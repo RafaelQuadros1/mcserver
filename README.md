@@ -36,11 +36,11 @@
 
 ## MC Friend, o app dos amigos
 
-Seu amigo cola o convite no MC Friend e entra no seu servidor pelo Minecraft Java, sem conta e sem mexer no roteador.
+Seu amigo cola o convite no MC Friend e entra no seu servidor, sem conta e sem mexer no roteador. No computador, pelo Minecraft Java. No Android, pelo Bedrock, em servidores Paper.
 
 | Windows 10/11 | Linux | Android |
 |---|---|---|
-| [Baixar](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend-setup.exe) | [Baixar o AppImage](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend.AppImage) | Em breve |
+| [Baixar](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend-setup.exe) | [Baixar o AppImage](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend.AppImage) | [Baixar o APK](https://github.com/RafaelQuadros1/mcserver/releases/download/v0.7.0/MC-Friend.apk), versão de teste |
 
 ## Achou um problema?
 
