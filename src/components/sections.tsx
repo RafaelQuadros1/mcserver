@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Coast } from "@/components/coast";
-import { Crossing } from "@/components/crossing";
 import { features } from "@/components/features-data";
 import { LandMap } from "@/components/land-map";
 import { PowerButton, statusText, useServer } from "@/components/server";
@@ -9,9 +8,9 @@ import { DOWNLOAD, REPO } from "@/lib/links";
 
 const pages = [
   ["Painel", "#painel"],
+  ["MC Friend", "#mc-friend"],
   ["Recursos", "#recursos"],
   ["Comparar", "#comparar"],
-  ["Internet", "#internet"],
   ["Antes de instalar", "#instalar"],
 ];
 
@@ -58,7 +57,11 @@ export function Hero() {
           <h1>Seu servidor de Minecraft diretamente do seu PC</h1>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
             <p className="max-w-[34em] text-[clamp(18px,1.5vw,21px)] text-muted-foreground">O app cria o servidor, instala o Java certo e liga com um botão. Você começa sem prompt de comando nem edição de arquivo.</p>
-            <p><Download /></p>
+            <p className="flex flex-wrap gap-x-5 gap-y-3.5">
+              <Download />
+              {/* Who got an invite comes here only for this. */}
+              <Button asChild size="xl" variant="outline"><a href="#mc-friend">Entrar no de um amigo</a></Button>
+            </p>
           </div>
         </div>
       </div>
@@ -94,16 +97,6 @@ export function Features() {
   );
 }
 
-export function Internet() {
-  return (
-    <section className="sea section relative bg-(--t1) text-white" id="internet">
-      <Coast className="text-(--t1)" seed={17} grain={8} />
-      <h2 className="mx-auto max-w-[14em] text-center" data-reveal="left">Quer jogar com seus amigos?</h2>
-      <Crossing />
-    </section>
-  );
-}
-
 function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
     <>
@@ -121,11 +114,11 @@ export function Install() {
       <div className="mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
         {/* The one to read before downloading. */}
         <div className="warning self-start p-[clamp(24px,3.5vw,48px)] text-[19px]" data-reveal="left">
-          <Note title="O Windows pode mostrar um aviso">O instalador ainda não tem assinatura digital, então o SmartScreen pode dizer que o Windows protegeu o computador. Baixe só por esta página ou pelas <a className="text-link" href={`${REPO}/releases`}>versões no GitHub</a>.</Note>
+          <Note title="O Windows pode mostrar um aviso">Os instaladores do MCServer e do MC Friend ainda não têm assinatura digital, então o SmartScreen pode dizer que o Windows protegeu o computador. Baixe só por esta página ou pelas <a className="text-link" href={`${REPO}/releases`}>versões no GitHub</a>.</Note>
         </div>
         <div>
           <div className="pb-7" data-reveal="right">
-            <Note title="Atualizações">O app se atualiza sozinho quando nada está ligado. Com servidor ligado, ele espera você desligar.</Note>
+            <Note title="Atualizações">O MCServer se atualiza sozinho quando nada está ligado. Com servidor ligado, ele espera você desligar. O MC Friend avisa e atualiza com um clique.</Note>
           </div>
           <div className="trail pt-7" data-reveal="right">
             <Note title="Para tirar do PC">Desinstale em Configurações do Windows, em Aplicativos. Os mundos e backups ficam no computador, a não ser que você marque a opção de apagar.</Note>

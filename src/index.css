@@ -126,6 +126,8 @@
   .raised { box-shadow: 8px 8px 0 var(--secondary); }
   .frame { border: clamp(5px, 0.8vw, 12px) solid var(--night); box-shadow: 10px 10px 0 rgb(0 0 0 / 0.32); }
   .plate { position: relative; max-width: 900px; padding: clamp(28px, 5vw, 72px); background: var(--background); text-align: center; clip-path: polygon(24px 0, calc(100% - 24px) 0, calc(100% - 24px) 12px, calc(100% - 12px) 12px, calc(100% - 12px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 12px) calc(100% - 24px), calc(100% - 12px) calc(100% - 12px), calc(100% - 24px) calc(100% - 12px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 12px), 12px calc(100% - 12px), 12px calc(100% - 24px), 0 calc(100% - 24px), 0 24px, 12px 24px, 12px 12px, 24px 12px); }
+  /* The same cut corners as the plate, for what has more to say. */
+  .dock { padding: clamp(28px, 4.5vw, 64px); background: var(--background); clip-path: polygon(24px 0, calc(100% - 24px) 0, calc(100% - 24px) 12px, calc(100% - 12px) 12px, calc(100% - 12px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 12px) calc(100% - 24px), calc(100% - 12px) calc(100% - 12px), calc(100% - 24px) calc(100% - 12px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 12px), 12px calc(100% - 12px), 12px calc(100% - 24px), 0 calc(100% - 24px), 0 24px, 12px 24px, 12px 12px, 24px 12px); }
   .warning { background: #efe6c8; box-shadow: 8px 8px 0 var(--color-sand); }
   /* A path of tiles between one item and the next. */
   .trail { background: repeating-linear-gradient(90deg, var(--border) 0 8px, transparent 8px 16px) top / 100% 4px no-repeat; }

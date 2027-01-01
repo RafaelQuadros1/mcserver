@@ -37,6 +37,12 @@ await build({ configFile: "demo/vite.config.ts" });
 
 const { version } = JSON.parse(readFileSync(join(copy, "package.json"), "utf8"));
 const release = await fetch(`https://api.github.com/repos/RafaelQuadros1/mcserver/releases/tags/v${version}`);
-const setup = release.ok && (await release.json()).assets.find(({ name }) => name === "MCServer-setup.exe");
-if (setup) writeFileSync("src/app.json", `${JSON.stringify({ version, megabytes: Math.round((setup.size / 1024 ** 2) * 10) / 10 }, null, 2)}\n`);
-else console.warn(`Version ${version} is not published, so src/app.json stays as it was.`);
+const assets = release.ok ? (await release.json()).assets : [];
+/** In MB, with one decimal. */
+const sizeOf = (file) => {
+  const asset = assets.find(({ name }) => name === file);
+  return asset && Math.round((asset.size / 1024 ** 2) * 10) / 10;
+};
+const sizes = { version, megabytes: sizeOf("MCServer-setup.exe"), friend: { windows: sizeOf("MC-Friend-setup.exe"), linux: sizeOf("MC-Friend.AppImage") } };
+if (sizes.megabytes && sizes.friend.windows && sizes.friend.linux) writeFileSync("src/app.json", `${JSON.stringify(sizes, null, 2)}\n`);
+else console.warn(`Version ${version} is not published with both apps, so src/app.json stays as it was.`);

@@ -1,4 +1,8 @@
 {
   "version": "0.6.0",
-  "megabytes": 4.6
+  "megabytes": 4.6,
+  "friend": {
+    "windows": 3.8,
+    "linux": 80.9
+  }
 }

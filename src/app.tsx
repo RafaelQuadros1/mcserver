@@ -1,7 +1,8 @@
 import { Clouds } from "@/components/clouds";
 import { Comparison } from "@/components/comparison";
 import { Demo } from "@/components/demo";
-import { Ending, Features, Footer, Header, Hero, Install, Internet, Talk } from "@/components/sections";
+import { Friend } from "@/components/friend";
+import { Ending, Features, Footer, Header, Hero, Install, Talk } from "@/components/sections";
 import { ServerProvider } from "@/components/server";
 import { useReveal } from "@/hooks/use-reveal";
 
@@ -15,9 +16,9 @@ export function App() {
       <main id="conteudo" tabIndex={-1} className="outline-none focus-visible:shadow-none">
         <Hero />
         <Demo />
+        <Friend />
         <Features />
         <Comparison />
-        <Internet />
         <Install />
         <Talk />
         <Ending />
