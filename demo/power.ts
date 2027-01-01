@@ -91,8 +91,9 @@ export class Power {
     const now = Date.now();
     const up = this.since && this.state.status !== "starting" ? (now - this.since) / 1000 : 0;
     const load = (2 + this.state.players.length * 2 + Math.random() * 3) / 100;
-    this.cpu = { at: now, seconds: this.cpu.seconds + ((now - this.cpu.at) / 1000) * load };
-    return { memory: Math.min(1540, 950 + up * 2.5 + this.state.players.length * 60) * MB, cpuSeconds: this.cpu.seconds, upSeconds: up };
+    // Only counts from when it is on, where the count starts again.
+    if (up) this.cpu = { at: now, seconds: this.cpu.seconds + ((now - this.cpu.at) / 1000) * load };
+    return { memory: Math.min(1540, 950 + up * 2.5 + this.state.players.length * 60) * MB, cpuSeconds: up ? this.cpu.seconds : 0, upSeconds: up };
   }
 
   join(name: string): void {

@@ -195,7 +195,7 @@ export function startBackend(): Backend {
       location.reload();
     },
     quit_without_saving: () => location.reload(),
-    lan_address: () => "192.168.0.12",
+    lan_address: () => "***.***.*.**",
     total_memory_mb: () => 16 * 1024,
     report_error: () => null,
     error_reports: () => null,
