@@ -18,7 +18,7 @@
 
 - **Cria** servidores Vanilla, Paper, Fabric, NeoForge e Forge, já com o Java certo
 - **Junta** Java e Bedrock no mesmo mundo, em servidores Paper
-- **Chama** amigos de fora com um convite, ou pelo [playit.gg](https://playit.gg), sem mexer no roteador
+- **Chama** amigos de fora pelo [playit.gg](https://playit.gg), ou com um convite (experimental), sem mexer no roteador
 - **Instala** plugins, mods e datapacks
 - **Protege** com backup do mundo e de cada jogador
 
@@ -34,13 +34,15 @@
 
 > O Windows pode mostrar um aviso, porque o instalador ainda não tem assinatura digital. Baixe só por aqui ou pelo site.
 
-## MC Friend, o app dos amigos
+## MC Friend, o app dos amigos (experimental)
+
+> Ainda estamos testando a conexão. Ela pode ficar lenta ou cair, principalmente nos dados móveis.
 
 Seu amigo cola o convite no MC Friend e entra no seu servidor, sem conta e sem mexer no roteador. No computador, pelo Minecraft Java. No Android, pelo Bedrock, em servidores Paper.
 
 | Windows 10/11 | Linux | Android |
 |---|---|---|
-| [Baixar](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend-setup.exe) | [Baixar o AppImage](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend.AppImage) | [Baixar o APK](https://github.com/RafaelQuadros1/mcserver/releases/download/v0.7.0/MC-Friend.apk), versão de teste |
+| [Baixar](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend-setup.exe) | [Baixar o AppImage](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MC-Friend.AppImage) | [Baixar o APK](https://github.com/RafaelQuadros1/mcserver/releases/download/v0.7.0/MC-Friend.apk) |
 
 ## Achou um problema?
 

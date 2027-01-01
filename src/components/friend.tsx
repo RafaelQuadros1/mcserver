@@ -72,9 +72,11 @@ export function Friend() {
       <Crossing through="invite" />
       <div className="dock mx-auto grid max-w-[1160px] gap-x-16 gap-y-10 text-foreground lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" data-reveal="left">
         <div>
-          <h4 className="wide flex items-center gap-4 text-[clamp(30px,3.6vw,46px)]">
+          <h4 className="wide flex flex-wrap items-center gap-x-4 gap-y-2 text-[clamp(30px,3.6vw,46px)]">
             <img src="/assets/friend.svg" alt="" width="56" height="56" />MC Friend
+            <span className="bg-accent px-3 py-1 font-sans text-base font-[650] text-accent-foreground">Experimental</span>
           </h4>
+          <p className="mt-4 text-muted-foreground">Ainda estamos testando a conexão. Ela pode ficar lenta ou cair, principalmente nos dados móveis.</p>
           <ol className="mt-7 grid gap-5">
             {steps.map(([title, text], index) => (
               <li key={title} className="grid grid-cols-[36px_minmax(0,1fr)] gap-x-4">
@@ -90,7 +92,7 @@ export function Friend() {
         <ul className="self-center">
           <System name="Windows 10/11" icon="windows" action={<Get url={FRIEND.windows} system="Windows" />}>Instalador, {size(app.friend.windows)}</System>
           <System name="Linux" icon="linux" action={<Get url={FRIEND.linux} system="Linux" />}>AppImage de 64 bits, {size(app.friend.linux)}. Antes de abrir, permita que o arquivo seja executado.</System>
-          <System name="Android" icon="android" action={<Get url={FRIEND.android} system="Android" />}>APK de 64 bits, {size(android.megabytes)}, para o Minecraft Bedrock. Versão de teste.</System>
+          <System name="Android" icon="android" action={<Get url={FRIEND.android} system="Android" />}>APK de 64 bits, {size(android.megabytes)}, para o Minecraft Bedrock.</System>
         </ul>
       </div>
       <Way title="Pelo túnel do playit.gg">Seu amigo não instala nada: entra por um endereço, no Java ou, em servidores Paper, no Bedrock. O MCServer configura, e você só precisa de uma conta gratuita no playit.gg.</Way>

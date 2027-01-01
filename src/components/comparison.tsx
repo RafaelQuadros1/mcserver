@@ -20,7 +20,7 @@ const wins: [string, ...string[]][] = [
   ["Java", "O app instala", "O app instala", "Você instala", "Você instala"],
   ["Bedrock no mesmo mundo", "O app configura, em servidores Paper", "O app configura", "Com um plugin que você instala", "Com um plugin que você instala"],
   ["Onde você usa", "Janela do app", "Janela do app", "Janela do app", "Página no navegador"],
-  ["Amigos de fora, sem mexer no roteador", "Com um convite, ou pelo playit.gg", "playit.gg integrado", "playit.gg, configurado por fora", "Com um programa por fora"],
+  ["Amigos de fora, sem mexer no roteador", "Pelo playit.gg, ou com um convite (experimental)", "playit.gg integrado", "playit.gg, configurado por fora", "Com um programa por fora"],
 ];
 const others: [string, ...string[]][] = [
   ["Controlar de outro aparelho", "Não", "Sim", "Sim, por um painel web", "Sim, pelo navegador"],
