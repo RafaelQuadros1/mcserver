@@ -1,7 +1,5 @@
 import { noise } from "@/lib/noise";
 
-const PLANKS = 18;
-
 /** A piece of land in the sea, drawn tile by tile. Its colors follow the sky, like the map. */
 function land(width: number, height: number, seed: number) {
   const paths = ["", "", ""];
@@ -37,29 +35,48 @@ function Island({ width, seed, children }: { width: number; seed: number; childr
 }
 
 /** The way over the water: only marked while the server is off, laid plank by plank when it is on. */
-function Bridge() {
+function Bridge({ planks }: { planks: number }) {
   return (
     <div className="bridge" aria-hidden="true">
-      {Array.from({ length: PLANKS }, (_, index) => <span key={index} style={{ transitionDelay: `${index * 70}ms` }} />)}
+      {Array.from({ length: planks }, (_, index) => <span key={index} style={{ transitionDelay: `${index * 70}ms` }} />)}
     </div>
   );
 }
 
-/** A friend far away reaches your land straight, with nothing in the middle. */
-export function Crossing() {
+/** How a friend far away reaches your land: straight with MC Friend, or through playit.gg. */
+export function Crossing({ through }: { through: "invite" | "playit" }) {
+  const invite = through === "invite";
   return (
     <div className="crossing">
       <figure data-reveal="left">
-        <Island width={28} seed={5}>
-          {/* The computer where MC Friend is. */}
-          <path fill="#23282e" d="M7 8h7v5h-7zM10 13h1v1h-1zM8 14h5v1h-5z" />
-          <path fill="#3f86b5" d="M8 9h5v3h-5z" />
-          <path fill="#6fa04a" d="M8 11h3v1h-3zM9 10h1v1h-1z" />
-          <Player x={16.5} y={8} shirt="#2b4fa8" />
-        </Island>
-        <figcaption>Seu amigo, com o MC Friend</figcaption>
+        {invite ? (
+          <Island width={28} seed={5}>
+            {/* The computer where MC Friend is. */}
+            <path fill="#23282e" d="M7 8h7v5h-7zM10 13h1v1h-1zM8 14h5v1h-5z" />
+            <path fill="#3f86b5" d="M8 9h5v3h-5z" />
+            <path fill="#6fa04a" d="M8 11h3v1h-3zM9 10h1v1h-1z" />
+            <Player x={16.5} y={8} shirt="#2b4fa8" />
+          </Island>
+        ) : (
+          <Island width={24} seed={5}>
+            <Player x={10.5} y={6} shirt="#2b4fa8" />
+          </Island>
+        )}
+        <figcaption>{invite ? "Seu amigo, com o MC Friend" : "Seu amigo"}</figcaption>
       </figure>
-      <Bridge />
+      {!invite && (
+        <>
+          <Bridge planks={9} />
+          <figure data-reveal="left">
+            <Island width={18} seed={8}>
+              <path fill="#eef2f4" d="M8 7h2v7h-2z" />
+              <path fill="#a3211a" d="M8 7h2v2h-2zM8 11h2v1h-2z" />
+            </Island>
+            <figcaption>playit.gg</figcaption>
+          </figure>
+        </>
+      )}
+      <Bridge planks={invite ? 18 : 9} />
       <figure data-reveal="right">
         <Island width={36} seed={14}>
           {/* The house where your computer is. */}
@@ -70,7 +87,7 @@ export function Crossing() {
           <Player x={22} y={8} shirt="#1f6f5f" />
           <Player x={26.5} y={9} shirt="#2b4fa8" className="arrives" />
         </Island>
-        <figcaption>Seu servidor, com o MCServer</figcaption>
+        <figcaption>Seu servidor</figcaption>
       </figure>
     </div>
   );

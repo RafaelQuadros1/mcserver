@@ -41,7 +41,7 @@ function System({ name, icon, children, action }: { name: string; icon: string; 
         {Object.entries(art[icon]!).map(([color, d]) => <path key={color} fill={color} d={d} />)}
       </svg>
       <div>
-        <h4 className="text-[20px] font-[650]">{name}</h4>
+        <h5 className="text-[20px] font-[650]">{name}</h5>
         {children && <p className="text-base text-muted-foreground">{children}</p>}
       </div>
       <p className="max-sm:col-span-2">{action}</p>
@@ -53,18 +53,27 @@ const Get = ({ url, system }: { url: string; system: string }) => (
   <Button asChild size="lg" className="w-full"><a href={url} aria-label={`Baixar o MC Friend para ${system}`}>Baixar</a></Button>
 );
 
-/** The app of who was invited: what it is for, and where to get it. */
+/** One of the two ways in. The owner chooses, and can use both. */
+const Way = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div className="mx-auto mt-[clamp(56px,7vw,96px)] max-w-[40em] text-center" data-reveal="left">
+    <h3 className="wide text-[clamp(26px,3vw,38px)]">{title}</h3>
+    <p className="mt-3 text-[19px]">{children}</p>
+  </div>
+);
+
+/** The two ways for friends to come in, and where to get MC Friend. */
 export function Friend() {
   return (
     <section className="sea section relative bg-(--t1) text-white" id="mc-friend">
       <Coast className="text-(--t1)" seed={17} grain={8} />
       <h2 className="mx-auto max-w-[14em] text-center" data-reveal="left">Quer jogar com seus amigos?</h2>
-      <Crossing />
+      <Way title="Com um convite">Seu amigo instala o MC Friend e entra direto no seu computador. Só no Minecraft Java.</Way>
+      <Crossing through="invite" />
       <div className="dock mx-auto grid max-w-[1160px] gap-x-16 gap-y-10 text-foreground lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" data-reveal="left">
         <div>
-          <h3 className="wide flex items-center gap-4 text-[clamp(30px,3.6vw,46px)]">
+          <h4 className="wide flex items-center gap-4 text-[clamp(30px,3.6vw,46px)]">
             <img src="/assets/friend.svg" alt="" width="56" height="56" />MC Friend
-          </h3>
+          </h4>
           <ol className="mt-7 grid gap-5">
             {steps.map(([title, text], index) => (
               <li key={title} className="grid grid-cols-[36px_minmax(0,1fr)] gap-x-4">
@@ -82,8 +91,9 @@ export function Friend() {
           <System name="Linux" icon="linux" action={<Get url={FRIEND.linux} system="Linux" />}>AppImage de 64 bits, {size(app.friend.linux)}. Antes de abrir, permita que o arquivo seja executado.</System>
           <System name="Android" icon="android" action={<span className="block px-4 font-[650] text-muted-foreground">Em breve</span>} />
         </ul>
-        <p className="text-base text-muted-foreground lg:col-span-2">O convite é para o Minecraft Java. Quem joga no Bedrock, como no celular, entra pelo playit.gg, que o MCServer configura em servidores Paper.</p>
       </div>
+      <Way title="Pelo túnel do playit.gg">Seu amigo não instala nada: entra por um endereço, no Java ou, em servidores Paper, no Bedrock. O MCServer configura, e você só precisa de uma conta gratuita no playit.gg.</Way>
+      <Crossing through="playit" />
     </section>
   );
 }
