@@ -1,31 +1,41 @@
-<img src="public/assets/icon.svg" alt="" width="72">
+<p align="center">
+  <a href="https://mcserverapp.vercel.app/"><img src="public/assets/banner.png" alt="MCServer: seu servidor de Minecraft, no seu PC" width="720"></a>
+</p>
 
-# MCServer
+<p align="center">
+  <b>Crie, ligue e cuide de servidores de Minecraft sem prompt de comando.</b><br>
+  Gratuito, para Windows 10 e 11.
+</p>
 
-App para Windows que cria, liga e cuida de servidores de Minecraft no seu computador.
+<p align="center">
+  <a href="https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe"><img src="https://img.shields.io/badge/Baixar_para_Windows-1f6f5c?style=for-the-badge" alt="Baixar para Windows" height="44"></a>
+  <a href="https://mcserverapp.vercel.app/"><img src="https://img.shields.io/badge/Testar_no_site-2b4ba8?style=for-the-badge" alt="Testar no site" height="44"></a>
+</p>
 
-**[Baixar para Windows](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe)** · [Página do app](https://mcserverapp.vercel.app/) · [Versões](https://github.com/RafaelQuadros1/mcserver/releases)
+![O servidor sendo ligado com um clique](public/assets/ligar.gif)
 
-![Painel de um servidor ligado](public/assets/painel.png)
+## O que ele faz
 
-- Vanilla, Paper, Fabric, NeoForge e Forge, com o Java certo instalado pelo app
-- Jogadores do Bedrock no mesmo mundo, em servidores Paper a partir do Minecraft 1.20.5
-- Jogadores, arquivos, plugins, mods, datapacks e backups dentro do app
-- Servidor aberto para a internet pelo playit.gg, que precisa de uma conta própria
-- O app avisa quando sai uma versão nova
+- **Cria** servidores Vanilla, Paper, Fabric, NeoForge e Forge, já com o Java certo
+- **Junta** Java e Bedrock no mesmo mundo, em servidores Paper
+- **Chama** amigos de fora pelo [playit.gg](https://playit.gg), sem mexer no roteador
+- **Instala** plugins, mods e datapacks
+- **Protege** com backup do mundo e de cada jogador
 
-O instalador ainda não tem assinatura digital, então o Windows pode mostrar o aviso do SmartScreen.
+| Cada jogador | Backups |
+|---|---|
+| ![Vida, posição e itens de um jogador](public/assets/jogador.png) | ![Lista de backups do mundo](public/assets/backups.png) |
 
-## Problemas e ideias
+## Comece em 3 passos
 
-As mudanças saem das [issues](https://github.com/RafaelQuadros1/mcserver/issues/new/choose): conte um problema ou sugira uma ideia. Este repositório não recebe pull requests.
+1. [Baixe](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe) e instale.
+2. Clique em **Novo servidor** e escolha a versão.
+3. Clique em **Ligar** e copie o endereço. Para amigos de fora, use a aba **Internet**.
 
-## A página
+> O Windows pode mostrar um aviso, porque o instalador ainda não tem assinatura digital. Baixe só por aqui ou pelo site.
 
-React, TypeScript, Vite e shadcn/ui. `npm install` e `npm run dev` abrem ela no seu computador.
+## Achou um problema?
 
-O painel da página é a interface do próprio app, com um servidor de mentira por trás (pasta `demo`). Depois de mudar as telas do app, `npm run demo` atualiza `public/demo`. Esse comando precisa do repositório do app, que é privado, em `../MCSever`.
+[Conte o que aconteceu](https://github.com/RafaelQuadros1/mcserver/issues/new?template=problema.yml) ou [sugira uma ideia](https://github.com/RafaelQuadros1/mcserver/issues/new?template=ideia.yml).
 
-## Aviso
-
-O MCServer não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft, nem associado a elas.
+<sub>O MCServer não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft, nem associado a elas.</sub>
