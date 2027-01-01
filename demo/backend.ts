@@ -1,6 +1,7 @@
 import type { Backup } from "@app/api/backups";
 import type { AppError } from "@app/api/errors";
 import type { Entry, Uploaded } from "@app/api/files";
+import type { Friends } from "@app/api/friends";
 import type { Instance, Progress } from "@app/api/instances";
 import type { JobSituation } from "@app/api/jobs";
 import type { Care, PlayerBackup } from "@app/api/players";
@@ -150,6 +151,26 @@ export function startBackend(): Backend {
   function changeTunnel(change: Partial<typeof tunnel>): void {
     tunnel = { ...tunnel, ...change };
     void emit("tunnel://state", tunnelState());
+  }
+
+  // Friends, by invite. By id of the server.
+
+  const invites = new Map<string, { code: string; removed: Set<string> }>();
+  const newCode = () => `AX${Array.from({ length: 85 }, () => "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 55)]).join("")}`;
+  /** Who is playing came in by the invite, so there is someone to see. */
+  function friendsOf(id: string): Friends {
+    const { server, power } = find(id);
+    const invite = invites.get(id);
+    if (!invite) return { invite: null, reachable: false, friends: [] };
+    const known = server.people.filter(({ name, bedrock, banned }) => !bedrock && !banned && !invite.removed.has(name)).slice(0, 2);
+    return {
+      invite: invite.code,
+      reachable: power.on,
+      friends: known.map(({ name }, index) => {
+        const connected = power.state.players.includes(name);
+        return { device: name, computer: `PC-${index + 1}`, player: name, connected, direct: connected || null, ping: connected ? 24 + index * 9 : null };
+      }),
+    };
   }
 
   // Installing
@@ -381,6 +402,19 @@ export function startBackend(): Backend {
       for (const folder of [...server.folders.keys()]) if (folder === path || folder.startsWith(`${path}/`)) server.folders.delete(folder);
       const [folder, name] = split(path);
       server.folders.set(folder, (server.folders.get(folder) ?? []).filter((file) => file.name !== name));
+    },
+
+    friends: ({ id }) => friendsOf(id),
+    create_invite({ id }) {
+      find(id);
+      invites.set(id, { code: newCode(), removed: invites.get(id)?.removed ?? new Set() });
+    },
+    cancel_invite: ({ id }) => void invites.delete(id),
+    remove_friend({ id, device }) {
+      const invite = invites.get(id) ?? fail({ kind: "notFound" });
+      invite.code = newCode();
+      invite.removed.add(device);
+      find(id).power.leave(device);
     },
 
     tunnel_state: tunnelState,
