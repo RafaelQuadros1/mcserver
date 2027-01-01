@@ -1,41 +1,41 @@
-[![MCServer: seu servidor de Minecraft, no seu PC](assets/banner.png)](https://mcserverapp.vercel.app/)
+<p align="center">
+  <a href="https://mcserverapp.vercel.app/"><img src="assets/banner.png" alt="MCServer: seu servidor de Minecraft, no seu PC" width="720"></a>
+</p>
 
-# MCServer
+<p align="center">
+  <b>Crie, ligue e cuide de servidores de Minecraft sem prompt de comando.</b><br>
+  Gratuito, para Windows 10 e 11.
+</p>
 
-App gratuito para Windows que cria, liga e cuida de servidores de Minecraft no seu computador. Ele instala o Java certo e faz o resto: você não mexe em prompt de comando nem edita arquivo para começar.
+<p align="center">
+  <a href="https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe"><img src="https://img.shields.io/badge/Baixar_para_Windows-1f6f5c?style=for-the-badge" alt="Baixar para Windows" height="44"></a>
+  <a href="https://mcserverapp.vercel.app/"><img src="https://img.shields.io/badge/Testar_no_site-2b4ba8?style=for-the-badge" alt="Testar no site" height="44"></a>
+</p>
 
-**[Baixar para Windows 10/11](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe)** · [Testar o painel no site](https://mcserverapp.vercel.app/) · [O que mudou em cada versão](https://github.com/RafaelQuadros1/mcserver/releases)
+![O servidor sendo ligado com um clique](assets/ligar.gif)
 
-![Painel de um servidor ligado, com uso do computador, endereços e console](assets/painel.png)
+## O que ele faz
 
-## O que dá para fazer
+- **Cria** servidores Vanilla, Paper, Fabric, NeoForge e Forge, já com o Java certo
+- **Junta** Java e Bedrock no mesmo mundo, em servidores Paper
+- **Chama** amigos de fora pelo [playit.gg](https://playit.gg), sem mexer no roteador
+- **Instala** plugins, mods e datapacks
+- **Protege** com backup do mundo e de cada jogador
 
-- **Criar em poucos cliques:** Vanilla, Paper, Fabric, NeoForge ou Forge.
-- **Jogar com o Bedrock:** celular e console no mesmo mundo, em servidores Paper a partir do Minecraft 1.20.5.
-- **Chamar amigos de fora:** pelo [playit.gg](https://playit.gg), sem mexer no roteador.
-- **Cuidar dos jogadores:** vida, itens, posição e backup de cada um.
-- **Instalar plugins, mods e datapacks**, e mexer nos arquivos sem sair do app.
-- **Fazer backup** ao desligar, de tempos em tempos ou na hora, e voltar atrás quando precisar.
+| Cada jogador | Backups |
+|---|---|
+| ![Vida, posição e itens de um jogador](assets/jogador.png) | ![Lista de backups do mundo](assets/backups.png) |
 
-## Como começar
+## Comece em 3 passos
 
-1. Baixe e abra o instalador.
-2. Clique em **Novo servidor** e escolha o tipo e a versão.
-3. Clique em **Ligar** e copie o endereço que aparece no Painel.
+1. [Baixe](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe) e instale.
+2. Clique em **Novo servidor** e escolha a versão.
+3. Clique em **Ligar** e copie o endereço. Para amigos de fora, use a aba **Internet**.
 
-Quem está na sua rede já consegue entrar. Para amigos de fora, abra a aba **Internet**: ela usa o playit.gg, que é de outra empresa e precisa de uma conta lá.
+> O Windows pode mostrar um aviso, porque o instalador ainda não tem assinatura digital. Baixe só por aqui ou pelo site.
 
-## Bom saber
+## Achou um problema?
 
-- **Aviso do Windows:** o instalador ainda não tem assinatura digital, então o SmartScreen pode aparecer. Baixe só por aqui ou pelo [site](https://mcserverapp.vercel.app/).
-- **Atualizações:** o app avisa quando sai uma versão nova e só instala quando você clica.
-- **Envio de erros:** quando o app falha, ele envia o erro sem nomes, IPs, pastas e chaves. Dá para desligar em Configurações.
-- **Desinstalar:** os mundos e backups ficam no computador, a não ser que você marque a opção de apagar.
+[Conte o que aconteceu](https://github.com/RafaelQuadros1/mcserver/issues/new?template=problema.yml) ou [sugira uma ideia](https://github.com/RafaelQuadros1/mcserver/issues/new?template=ideia.yml).
 
-## Problemas e ideias
-
-[Conte um problema](https://github.com/RafaelQuadros1/mcserver/issues/new?template=problema.yml) ou [sugira uma ideia](https://github.com/RafaelQuadros1/mcserver/issues/new?template=ideia.yml). As mudanças do app saem daí. O código do app é fechado, e este repositório não recebe pull requests.
-
-## Aviso
-
-O MCServer não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft, nem associado a elas.
+<sub>O MCServer não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft, nem associado a elas.</sub>
