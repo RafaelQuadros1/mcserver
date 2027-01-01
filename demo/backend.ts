@@ -98,6 +98,7 @@ export function startBackend(): Backend {
       `server-port=${settings.port}`,
       `simulation-distance=${settings.simulationDistance}`,
       `view-distance=${settings.viewDistance}`,
+      "white-list=false",
       "",
     ].join("\n");
   }
@@ -201,6 +202,8 @@ export function startBackend(): Backend {
     error_reports: () => null,
     set_error_reports: () => null,
     send_error_reports: () => null,
+    usage_stats: () => "unavailable",
+    set_usage_stats: () => null,
     check_update: () => null,
 
     list_instances: () => ({ instances: [...servers.values()].map(({ server }) => server.instance), unreadable: [] }),

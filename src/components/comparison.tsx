@@ -1,3 +1,4 @@
+import app from "@/app.json";
 import { Coast } from "@/components/coast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -5,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 // github.com/macarooni-man/auto-mcs, mcserversoft.github.io/documentation, docs.craftycontrol.com
 // Sizes: the Windows file of each latest release, in MB of 1,048,576 bytes.
 const sizes = [
-  { name: "MCServer 0.4.0", megabytes: 2.6, ours: true },
+  { name: `MCServer ${app.version}`, megabytes: app.megabytes, ours: true },
   { name: "auto-mcs 2.4.1", megabytes: 49.0 },
   { name: "Crafty Controller 4.11.2", megabytes: 59.2 },
 ];

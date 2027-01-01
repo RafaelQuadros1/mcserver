@@ -93,7 +93,10 @@ export class Power {
     const load = (2 + this.state.players.length * 2 + Math.random() * 3) / 100;
     // Only counts from when it is on, where the count starts again.
     if (up) this.cpu = { at: now, seconds: this.cpu.seconds + ((now - this.cpu.at) / 1000) * load };
-    return { memory: Math.min(1540, 950 + up * 2.5 + this.state.players.length * 60) * MB, cpuSeconds: up ? this.cpu.seconds : 0, upSeconds: up };
+    const memory = Math.min(1540, 950 + up * 2.5 + this.state.players.length * 60) * MB;
+    // As in Java, which only says it after the first cleaning.
+    const inUse = up > 3 ? (610 + this.state.players.length * 45) * MB : null;
+    return { memory, inUse, cpuSeconds: up ? this.cpu.seconds : 0, upSeconds: up };
   }
 
   join(name: string): void {
