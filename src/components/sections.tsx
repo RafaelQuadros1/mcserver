@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Coast } from "@/components/coast";
+import { Crossing } from "@/components/crossing";
 import { features } from "@/components/features-data";
 import { LandMap } from "@/components/land-map";
 import { PowerButton, statusText, useServer } from "@/components/server";
@@ -14,10 +16,10 @@ const pages = [
 ];
 
 export function Header() {
-  const link = "min-h-12 items-center px-3 text-base font-semibold hover:underline";
+  const link = "lift min-h-12 items-center px-3 text-base font-semibold hover:underline";
   return (
     <header className="absolute inset-x-(--side) top-5 z-2 flex flex-wrap justify-between gap-3">
-      <a className="wide flex min-h-12 items-center gap-2.5 rounded-md bg-background px-3.5 text-xl hover:underline" href="#inicio">
+      <a className="lift wide flex min-h-12 items-center gap-2.5 rounded-md bg-background px-3.5 text-xl hover:underline" href="#inicio">
         <img src="/assets/icon.svg" alt="" width="32" height="32" />MCServer
       </a>
       <nav className="flex items-center rounded-md bg-background px-1.5" aria-label="Nesta página">
@@ -38,18 +40,27 @@ export function Hero() {
   const { status } = useServer();
   return (
     <section className="hero" id="inicio">
-      <LandMap className="absolute inset-0 size-full" width={150} height={84} seed={29} />
-      <div className="intro">
-        <h1>Seu servidor de Minecraft diretamente do seu PC</h1>
-        <p className="mt-[18px] max-w-[34em] text-[clamp(18px,1.5vw,20px)] text-muted-foreground">O MCServer cria o servidor, instala o Java certo e liga tudo com um botão. Você não mexe em prompt de comando nem edita arquivo para começar.</p>
-        <p className="mt-7"><Download /></p>
-      </div>
-      <div className="switch flex items-center justify-between gap-4 rounded-md bg-background py-[18px] pr-[18px] pl-6 md:gap-7">
-        <p className="flex flex-col md:min-w-[148px]">
-          <strong className="wide text-[19px]">Seu servidor</strong>
-          <span className="text-muted-foreground" role="status">{statusText[status]}</span>
+      {/* The day starts where the switch is and spreads over the land. */}
+      <LandMap className="absolute inset-0 size-full" width={150} height={90} seed={29} origin={[0.74, 0.4]} />
+      <div className="switch">
+        <p className="flex flex-col gap-1">
+          <strong className="wide text-[19px] whitespace-nowrap sm:text-[22px]">Seu servidor</strong>
+          <span className="flex items-center gap-2.5 font-mono text-[17px] text-muted-foreground">
+            <span className="led" data-status={status} aria-hidden="true" />
+            <span role="status">{statusText[status]}</span>
+          </span>
         </p>
-        <PowerButton className="min-w-[130px]" />
+        <PowerButton className="h-20 min-w-[clamp(112px,16vw,220px)] text-2xl" />
+      </div>
+      <div className="ground">
+        <Coast className="text-background" seed={3} grain={6} />
+        <div className="intro">
+          <h1>Seu servidor de Minecraft diretamente do seu PC</h1>
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+            <p className="max-w-[34em] text-[clamp(18px,1.5vw,21px)] text-muted-foreground">O app cria o servidor, instala o Java certo e liga com um botão. Você começa sem prompt de comando nem edição de arquivo.</p>
+            <p><Download /></p>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -57,71 +68,69 @@ export function Hero() {
 
 export function Features() {
   return (
-    <section className="section bg-card" id="recursos">
-      <h2>O que dá para fazer</h2>
-      <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-x-14 gap-y-11">
-        {features.map(({ title, text, width, art }) => (
-          <li key={title}>
-            <svg viewBox={`0 0 ${width} 12`} width={width * 5} height="60" shapeRendering="crispEdges" aria-hidden="true">
+    <section className="section relative grid gap-x-16 gap-y-8 bg-card lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" id="recursos">
+      <Coast className="text-card" seed={11} grain={3} reverse />
+      <div className="self-start lg:sticky lg:top-10">
+        <h2 data-reveal="left">O que dá para fazer</h2>
+      </div>
+      <ul>
+        {features.map(({ title, text, width, art }) => {
+          // The single-block pictures are drawn bigger than the wide one.
+          const tile = width > 12 ? 5 : 7;
+          return (
+          <li key={title} className="trail grid items-center gap-x-8 gap-y-4 py-8 sm:grid-cols-[230px_minmax(0,1fr)]" data-reveal="right">
+            <svg className="sprite" viewBox={`0 0 ${width} 12`} width={width * tile} height={12 * tile} shapeRendering="crispEdges" aria-hidden="true">
               {Object.entries(art).map(([color, d]) => <path key={color} fill={color} d={d} />)}
             </svg>
-            <h3 className="mt-[18px]">{title}</h3>
-            <p className="mt-1.5 text-muted-foreground">{text}</p>
+            <div>
+              <h3>{title}</h3>
+              <p className="mt-1.5 text-muted-foreground">{text}</p>
+            </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );
 }
 
-function Route({ title, stops }: { title: string; stops: [name: string, color: string][] }) {
-  return (
-    <>
-      <h3>{title}</h3>
-      <ol className="mt-3 mb-8 flex last:mb-0">
-        {stops.map(([name, color]) => (
-          <li key={name} className={`relative grid min-h-[72px] flex-[1_1_0] place-items-center p-2 text-center font-[650] ${color}`}>{name}</li>
-        ))}
-      </ol>
-    </>
-  );
-}
-
 export function Internet() {
-  const friend: [string, string] = ["Seu amigo", "bg-[#2b4166]"];
-  const home: [string, string] = ["Seu servidor", "bg-grass"];
   return (
-    <section className="section grid items-center gap-x-18 gap-y-10 bg-night text-white min-[980px]:grid-cols-2" id="internet">
-      <div>
-        <h2>Amigos de fora da sua rede</h2>
-        <p className="mt-4 max-w-[36em] text-[#d5deea]">O app usa o <a className="text-white underline underline-offset-3" href="https://playit.gg">playit.gg</a> para abrir o servidor para a internet sem mexer no roteador. É um serviço de outra empresa e precisa de uma conta lá. O app mostra o passo a passo.</p>
-        <p className="mt-4 max-w-[36em] text-[#d5deea]">Quem está na mesma casa entra direto pelo endereço da sua rede, sem conta nenhuma.</p>
-      </div>
-      <div className="routes">
-        <Route title="De outra casa" stops={[friend, ["playit.gg", "bg-sand text-foreground"], home]} />
-        <Route title="Na mesma casa" stops={[friend, home]} />
-      </div>
+    <section className="sea section relative bg-(--t1) text-white" id="internet">
+      <Coast className="text-(--t1)" seed={17} grain={8} />
+      <h2 className="mx-auto max-w-[14em] text-center" data-reveal="left">Quer jogar com seus amigos?</h2>
+      <Crossing />
     </section>
   );
 }
 
 function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div>
+    <>
       <h3>{title}</h3>
-      <p className="mt-1.5 text-muted-foreground">{children}</p>
-    </div>
+      <p className="mt-2 text-muted-foreground">{children}</p>
+    </>
   );
 }
 
 export function Install() {
   return (
-    <section className="section" id="instalar">
-      <h2>Antes de instalar</h2>
-      <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-x-14 gap-y-8">
-        <Note title="O Windows pode mostrar um aviso">O instalador ainda não tem assinatura digital, então o SmartScreen pode dizer que o Windows protegeu o computador. Baixe só por esta página ou pelas <a className="text-link" href={`${REPO}/releases`}>versões no GitHub</a>.</Note>
-        <Note title="Atualizações">O app avisa quando sai uma versão nova e só instala quando você clica. Se houver servidor ligado, ele salva o mundo antes.</Note>
-        <Note title="Para tirar do PC">Desinstale em Configurações do Windows, em Aplicativos. Os mundos e backups ficam no computador, a não ser que você marque a opção de apagar.</Note>
+    <section className="section relative" id="instalar">
+      <Coast className="text-background" seed={29} grain={2.5} reverse />
+      <h2 data-reveal="left">Antes de instalar</h2>
+      <div className="mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+        {/* The one to read before downloading. */}
+        <div className="warning self-start p-[clamp(24px,3.5vw,48px)] text-[19px]" data-reveal="left">
+          <Note title="O Windows pode mostrar um aviso">O instalador ainda não tem assinatura digital, então o SmartScreen pode dizer que o Windows protegeu o computador. Baixe só por esta página ou pelas <a className="text-link" href={`${REPO}/releases`}>versões no GitHub</a>.</Note>
+        </div>
+        <div>
+          <div className="pb-7" data-reveal="right">
+            <Note title="Atualizações">O app avisa quando sai uma versão nova e só instala quando você clica. Se houver servidor ligado, ele salva o mundo antes.</Note>
+          </div>
+          <div className="trail pt-7" data-reveal="right">
+            <Note title="Para tirar do PC">Desinstale em Configurações do Windows, em Aplicativos. Os mundos e backups ficam no computador, a não ser que você marque a opção de apagar.</Note>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -129,12 +138,13 @@ export function Install() {
 
 export function Talk() {
   return (
-    <section className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 bg-secondary px-(--side) py-[clamp(36px,4vw,56px)]">
-      <div>
-        <h2 className="text-[clamp(23px,2.4vw,29px)]">Achou um problema ou tem uma ideia?</h2>
+    <section className="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-4 bg-secondary px-(--side) py-[clamp(36px,4vw,56px)]">
+      <Coast className="text-secondary" seed={37} grain={4} />
+      <div data-reveal="left">
+        <h2 className="text-[clamp(23px,2.4vw,30px)]">Achou um problema ou tem uma ideia?</h2>
         <p className="mt-2">As mudanças do app saem do que é contado aqui. Precisa de uma conta no GitHub.</p>
       </div>
-      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-3.5">
+      <p className="flex flex-wrap gap-x-5 gap-y-3.5" data-reveal="right">
         <Button asChild size="lg" variant="outline"><a href={`${REPO}/issues/new?template=problema.yml`}>Contar um problema</a></Button>
         <Button asChild size="lg" variant="outline"><a href={`${REPO}/issues/new?template=ideia.yml`}>Sugerir uma ideia</a></Button>
       </p>
@@ -144,20 +154,23 @@ export function Talk() {
 
 export function Ending() {
   return (
-    <section className="hero end">
-      <LandMap className="absolute inset-0 size-full" width={150} height={44} seed={12} />
-      <div className="intro">
-        <h2>Crie o seu primeiro servidor</h2>
-        <p className="mt-7"><Download /></p>
+    <section className="relative grid min-h-[clamp(460px,72vh,640px)] place-items-center bg-night px-(--gap) py-24">
+      <LandMap className="absolute inset-0 size-full" width={150} height={70} seed={12} origin={[0.5, 0.5]} />
+      {/* The last edge hangs down over the map, where the page ends. */}
+      <Coast className="hang text-secondary" seed={43} grain={7} reverse />
+      <div className="plate" data-reveal="left">
+        <h2 className="text-[clamp(32px,5vw,68px)]">Crie o seu primeiro servidor</h2>
+        <p className="mt-8"><Download /></p>
       </div>
     </section>
   );
 }
 
+/** Asked for by the usage guidelines of Minecraft. */
 export function Footer() {
   return (
-    <footer className="px-(--side) pt-7 pb-9">
-      <p className="max-w-[44em] text-[15px] text-muted-foreground">O MCServer não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft, nem associado a elas.</p>
+    <footer className="px-(--gap) py-3 text-center text-[13px] text-muted-foreground">
+      Não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft, nem associado a elas.
     </footer>
   );
 }

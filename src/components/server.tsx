@@ -46,7 +46,7 @@ export function ServerProvider({ children }: { children: ReactNode }) {
   const sky = { stopped: "off", starting: "busy", running: "on", stopping: "busy" }[status];
   return (
     <ServerContext value={{ status, setPower, panel }}>
-      <div data-sky={sky}>{children}</div>
+      <div className="overflow-x-clip" data-sky={sky}>{children}</div>
     </ServerContext>
   );
 }
