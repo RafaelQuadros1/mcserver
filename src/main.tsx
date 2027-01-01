@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./app";
@@ -7,6 +8,7 @@ const root = document.getElementById("root")!;
 const page = (
   <StrictMode>
     <App />
+    <Analytics />
   </StrictMode>
 );
 
