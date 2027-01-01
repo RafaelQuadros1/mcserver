@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@font-face {
+  font-family: Archivo;
+  src: url("./assets/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: Archivo, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, Consolas, Menlo, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-off: var(--off);
+  --color-night: var(--night);
+  --color-sand: #d9c58b;
+  --color-grass: #3f7338;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f6f8f8;
+  --foreground: #23282e;
+  --card: #ffffff;
+  --card-foreground: #23282e;
+  --popover: #ffffff;
+  --popover-foreground: #23282e;
+  --primary: #2b4fa8;
+  --primary-foreground: #ffffff;
+  --secondary: #dfe5e7;
+  --secondary-foreground: #23282e;
+  --muted: #e9edef;
+  --muted-foreground: #4a555d;
+  --accent: #e1e8f6;
+  --accent-foreground: #24448f;
+  --destructive: #a3211a;
+  --border: #d3dadd;
+  --input: #75828b;
+  --ring: #2b4fa8;
+  --success: #1f6f5f;
+  --off: #46535b;
+  --night: #152742;
+  --gap: clamp(20px, 5vw, 64px);
+  --side: max(var(--gap), calc((100vw - 1280px) / 2 + var(--gap)));
+  --tile: clamp(8px, 1.1vw, 14px);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { @apply font-sans; scroll-padding-top: 24px; }
+  body { @apply bg-background text-foreground; font-size: 17px; line-height: 1.55; }
+  h1, h2 { font-weight: 750; font-stretch: 118%; line-height: 1.08; text-wrap: balance; }
+  h1 { font-size: clamp(33px, 4.7vw, 60px); }
+  h2 { font-size: clamp(26px, 3.3vw, 40px); }
+  h3 { font-size: 19px; font-weight: 650; line-height: 1.3; }
+  p { text-wrap: pretty; }
+  button, label, select { cursor: pointer; }
+  /* Two colors, so one of them shows on any ground: page, night or day map. */
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; box-shadow: 0 0 0 7px #fff; }
+}
+
+@layer components {
+  .text-link { @apply text-accent-foreground underline underline-offset-3; }
+  .wide { font-weight: 750; font-stretch: 118%; line-height: 1.15; }
+  .section { padding: clamp(52px, 7vw, 96px) var(--side); }
+  .lead { @apply text-muted-foreground; max-width: 38em; margin-top: 12px; font-size: 19px; }
+
+  /* The map: night with the server off, day with it on. */
+  .map path { transition: fill 1.2s ease; }
+  [data-sky="off"] { --t1: #0e1a2e; --t2: #152742; --t3: #3b4252; --t4: #1f3440; --t5: #172a35; --t6: #2c3646; --t7: #56637a; }
+  [data-sky="busy"] { --t1: #4a4a78; --t2: #6c5f90; --t3: #e0a77e; --t4: #8a8560; --t5: #565c50; --t6: #8f7f8c; --t7: #f0cdb8; }
+  [data-sky="on"] { --t1: #2c5f8a; --t2: #3f86b5; --t3: #d9c58b; --t4: #6fa04a; --t5: #3f7338; --t6: #8c9299; --t7: #eef2f4; }
+
+  /* The page is land too: it meets the map in steps, tile by tile. */
+  .hero { position: relative; display: flex; align-items: flex-end; justify-content: space-between; min-height: clamp(600px, 86vh, 780px); padding-top: 100px; background: var(--night); }
+  .intro { position: relative; width: min(100%, calc(var(--side) + 700px)); padding: calc(var(--tile) * 4) calc(var(--tile) * 7) 8px var(--side); }
+  .intro > * { position: relative; }
+  .intro::before {
+    content: ""; position: absolute; inset: 0 0 -1px; background: var(--background);
+    clip-path: polygon(
+      0 0, calc(100% - var(--tile) * 12) 0, calc(100% - var(--tile) * 12) var(--tile), calc(100% - var(--tile) * 7) var(--tile),
+      calc(100% - var(--tile) * 7) calc(var(--tile) * 2), calc(100% - var(--tile) * 5) calc(var(--tile) * 2), calc(100% - var(--tile) * 5) calc(var(--tile) * 5),
+      calc(100% - var(--tile) * 3) calc(var(--tile) * 5), calc(100% - var(--tile) * 3) calc(var(--tile) * 11), calc(100% - var(--tile) * 4) calc(var(--tile) * 11),
+      calc(100% - var(--tile) * 4) calc(100% - var(--tile) * 7), calc(100% - var(--tile) * 2) calc(100% - var(--tile) * 7),
+      calc(100% - var(--tile) * 2) calc(100% - var(--tile) * 2), 100% calc(100% - var(--tile) * 2), 100% 100%, 0 100%);
+  }
+  .hero.end { min-height: clamp(320px, 44vh, 420px); }
+  .end .intro { padding-bottom: calc(var(--tile) * 2); }
+  .end .intro::before {
+    clip-path: polygon(
+      0 0, calc(100% - var(--tile) * 12) 0, calc(100% - var(--tile) * 12) var(--tile), calc(100% - var(--tile) * 7) var(--tile),
+      calc(100% - var(--tile) * 7) calc(var(--tile) * 3), calc(100% - var(--tile) * 4) calc(var(--tile) * 3),
+      calc(100% - var(--tile) * 4) calc(100% - var(--tile) * 5), calc(100% - var(--tile) * 2) calc(100% - var(--tile) * 5),
+      calc(100% - var(--tile) * 2) calc(100% - var(--tile) * 2), 100% calc(100% - var(--tile) * 2), 100% 100%, 0 100%);
+  }
+  .switch { position: relative; z-index: 1; margin: 0 var(--side) 40px 0; }
+
+  .routes { --step: clamp(24px, 4vw, 52px); }
+  .routes li + li { margin-left: var(--step); }
+  .routes li + li::before { content: ""; position: absolute; right: 100%; top: calc(50% - 4px); width: var(--step); height: 8px; background: repeating-linear-gradient(90deg, transparent 0 4px, #d9c58b 4px 12px); }
+
+  .file::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 12px; vertical-align: -2px; background: #75828b; clip-path: polygon(13% 0, 63% 0, 63% 32%, 88% 32%, 88% 100%, 13% 100%); }
+  .file.folder::before { background: #b98a2e; clip-path: polygon(0 12%, 44% 12%, 44% 26%, 100% 26%, 100% 88%, 0 88%); }
+
+  /* Covers the page from the first paint. If the script never runs, it leaves by itself. */
+  .clouds { position: fixed; z-index: 50; inset: 0; width: 100%; height: 100%; background: #e6eef4; image-rendering: pixelated; pointer-events: none; animation: clouds-leave 0s 4s forwards; }
+  .clouds.open { background: none; }
+}
+
+@keyframes clouds-leave { to { visibility: hidden; } }
+
+@media (max-width: 980px) {
+  .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; }
+  .switch { order: -1; align-self: flex-start; margin: 48px var(--gap) 64px; }
+  .end .intro { margin-top: auto; }
+}
+@media (max-width: 760px) {
+  .hero { min-height: 0; }
+  .hero.end { min-height: 300px; }
+  .intro { padding-right: calc(var(--tile) * 5); }
+  .switch { align-self: stretch; }
+}
+@media (prefers-contrast: more) { :root { --muted-foreground: #23282e; --border: #46535b; } }
+@media (forced-colors: active) { .intro::before { forced-color-adjust: none; background: Canvas; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  .clouds { display: none; }
+  * { transition: none !important; }
+}

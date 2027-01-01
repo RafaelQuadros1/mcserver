@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "paths": { "@app/*": ["../node_modules/.app/src/*"] } },
+  "include": ["."]
+}

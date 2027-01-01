@@ -1,0 +1,26 @@
+import { Clouds } from "@/components/clouds";
+import { Comparison } from "@/components/comparison";
+import { Demo } from "@/components/demo";
+import { Ending, Features, Footer, Header, Hero, Install, Internet, Talk } from "@/components/sections";
+import { ServerProvider } from "@/components/server";
+
+export function App() {
+  return (
+    <ServerProvider>
+      <Clouds />
+      <a className="absolute top-3 left-3 z-3 -translate-y-[200%] rounded-md bg-card px-[18px] py-3 font-[650] focus:translate-y-0" href="#conteudo">Pular para o conteúdo</a>
+      <Header />
+      <main id="conteudo" tabIndex={-1} className="outline-none focus-visible:shadow-none">
+        <Hero />
+        <Demo />
+        <Features />
+        <Comparison />
+        <Internet />
+        <Install />
+        <Talk />
+        <Ending />
+      </main>
+      <Footer />
+    </ServerProvider>
+  );
+}
