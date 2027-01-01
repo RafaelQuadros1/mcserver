@@ -5,7 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 // github.com/macarooni-man/auto-mcs, mcserversoft.github.io/documentation, docs.craftycontrol.com
 // Sizes: the Windows file of each latest release, in MB of 1,048,576 bytes.
 const sizes = [
-  { name: "MCServer 0.3.1", megabytes: 2.6, ours: true },
+  { name: "MCServer 0.4.0", megabytes: 2.6, ours: true },
   { name: "auto-mcs 2.4.1", megabytes: 49.0 },
   { name: "Crafty Controller 4.11.2", megabytes: 59.2 },
 ];
@@ -19,7 +19,7 @@ const wins: [string, ...string[]][] = [
   ["Java", "O app instala", "O app instala", "Você instala", "Você instala"],
   ["Bedrock no mesmo mundo", "O app configura, em servidores Paper", "O app configura", "Com um plugin que você instala", "Com um plugin que você instala"],
   ["Onde você usa", "Janela do app", "Janela do app", "Janela do app", "Página no navegador"],
-  ["Amigos de fora, sem mexer no roteador", "playit.gg, com passo a passo no app", "playit.gg integrado", "playit.gg, configurado por fora", "Com um programa por fora"],
+  ["Amigos de fora, sem mexer no roteador", "O app configura o playit.gg", "playit.gg integrado", "playit.gg, configurado por fora", "Com um programa por fora"],
 ];
 const others: [string, ...string[]][] = [
   ["Controlar de outro aparelho", "Não", "Sim", "Sim, por um painel web", "Sim, pelo navegador"],

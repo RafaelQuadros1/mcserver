@@ -30,7 +30,7 @@
 
 1. [Baixe](https://github.com/RafaelQuadros1/mcserver/releases/latest/download/MCServer-setup.exe) e instale.
 2. Clique em **Novo servidor** e escolha a versão.
-3. Clique em **Ligar** e copie o endereço. Para amigos de fora, use a aba **Internet**.
+3. Clique em **Ligar**, diga se amigos de fora vão jogar e copie o endereço.
 
 > O Windows pode mostrar um aviso, porque o instalador ainda não tem assinatura digital. Baixe só por aqui ou pelo site.
 

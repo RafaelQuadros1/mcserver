@@ -125,7 +125,7 @@ export function Install() {
         </div>
         <div>
           <div className="pb-7" data-reveal="right">
-            <Note title="Atualizações">O app avisa quando sai uma versão nova e só instala quando você clica. Se houver servidor ligado, ele salva o mundo antes.</Note>
+            <Note title="Atualizações">O app se atualiza sozinho quando nada está ligado. Com servidor ligado, ele espera você desligar.</Note>
           </div>
           <div className="trail pt-7" data-reveal="right">
             <Note title="Para tirar do PC">Desinstale em Configurações do Windows, em Aplicativos. Os mundos e backups ficam no computador, a não ser que você marque a opção de apagar.</Note>

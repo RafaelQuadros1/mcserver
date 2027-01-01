@@ -405,7 +405,6 @@ export function startBackend(): Backend {
       return on && server.settings.bedrock && power.active;
     },
     has_bedrock_tunnel: ({ id }) => find(id).server.instance.internet,
-    apply_bedrock_tunnel: () => null,
     open_playit: () => void window.open("https://playit.gg", "_blank", "noopener"),
   };
 
